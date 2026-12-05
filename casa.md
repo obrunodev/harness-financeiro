@@ -18,14 +18,14 @@ Este arquivo centraliza as informações gerais da casa, o perfil dos membros da
 
 ---
 
-## 💰 Ganhos Mensais (Novembro/2026)
+## 💰 Ganhos Mensais (Dezembro/2026)
 
 > [!NOTE]
 > Preencha ou atualize as rendas da casa abaixo para auxiliar no cálculo do saldo mensal disponível.
 
 | Membro | Origem da Renda | Valor Mensal | Status / Observações |
 | :--- | :--- | :---: | :--- |
-| **Bruno** | Salário + Ajuda de Custo | `R$ 8.500,00` | Recebimento em 10/10/2026 (R$ 8.000 + R$ 500) |
+| **Bruno** | Salário + Ajuda de Custo | `R$ 8.500,00` | Recebimento previsto em 10/12/2026 (R$ 8.000 + R$ 500) |
 | **Ariadne** | Projetos de Interiores | `R$ 2.415,00` | Renda de projetos |
 | **Outros** | Loja Shopee (Renda Extra) | `R$ 1.300,00` | Renda extra/variável (Faturamento R$ 4k-5k, lucro ~30%) |
 | **TOTAL DE GANHOS** | - | **`R$ 12.215,00`** | - |
@@ -37,8 +37,8 @@ Este arquivo centraliza as informações gerais da casa, o perfil dos membros da
 | Categoria | Valor | Observações |
 | :--- | :---: | :--- |
 | **(+) Ganhos Totais** | `R$ 12.215,00` | Renda familiar em [casa.md](file:///home/bruno/dev/pessoal/financeiro/casa.md) |
-| **(-) Contas Mensais** | `R$ 5.834,37` | Despesas fixas e parceladas conhecidas em [contas_mensais.md](file:///home/bruno/dev/pessoal/financeiro/contas_mensais.md) *(Inclui parcela Mãe R$ 140,00)* |
-| **(=) Saldo Disponível** | `R$ 6.380,63` | Saldo líquido estimado para o mês |
+| **(-) Contas Mensais** | `R$ 4.904,27` | Despesas fixas e parceladas conhecidas em [contas_mensais.md](file:///home/bruno/dev/pessoal/financeiro/contas_mensais.md) *(Inclui parcela Mãe R$ 140,00 e novo plano Google AI R$ 999,90; Carlos 2, Carlos 3 e Acordo Shopee encerrados)* |
+| **(=) Saldo Disponível** | `R$ 7.310,73` | Saldo líquido estimado para o mês |
 
 ---
 

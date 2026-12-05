@@ -11,13 +11,11 @@ Este arquivo serve como um banco de dados e controle de fluxo para todas as desp
 | **DAS (MEI) - Atrasados (desde 08/2025)** | [Vários] | `R$ 1.100,00` | Estimado (11 parcelas de R$ 100,00 com juros/multas) |
 | **DAS (MEI) - Julho/2026** | 20/07/2026 | `R$ 80,00` | Pendente de pagamento |
 | **DAS (MEI) - Setembro/2026** | 20/09/2026 | `R$ 80,00` | Pendente de pagamento |
-| **Academia Bruno (Setembro/2026)** | [Setembro] | `R$ 160,00` | Mensalidade de Setembro pendente |
-| **Água DAE (Outubro/2026)** | 10/10/2026 | `R$ 150,00` [Confirmar] | Pendente de confirmação/pagamento |
 | **DAS (MEI) - Outubro/2026** | 20/10/2026 | `R$ 80,00` | Pendente de pagamento |
 | **Acordo Lis Itaú Ariadne (3/11)** | 22/10/2026 | `R$ 56,63` | Pendente de confirmação (débito aut.) |
-| **Energia CPFL (Outubro/2026)** | 24/10/2026 | `R$ 400,00` [Confirmar] | Pendente de confirmação/pagamento |
-| **Carlos Empréstimo 2 (9/10)** | 30/10/2026 | `R$ 765,00` | Parcela de Outubro pendente |
-| **TOTAL EM ATRASO** | - | **`R$ 2.871,63`** | - |
+| **DAS (MEI) - Novembro/2026** | 20/11/2026 | `R$ 80,00` | Pendente de pagamento |
+| **Energia CPFL (Novembro/2026)** | 24/11/2026 | `R$ 400,00` [Confirmar] | Pendente de confirmação/pagamento |
+| **TOTAL EM ATRASO** | - | **`R$ 1.876,63`** | - |
 
 ---
 
@@ -25,6 +23,10 @@ Este arquivo serve como um banco de dados e controle de fluxo para todas as desp
 
 | Conta / Descrição | Data Vencimento | Valor Pago | Data de Pagamento / Observações |
 | :--- | :---: | :---: | :--- |
+| **Academia Bruno (Setembro/2026)** | [Setembro] | `R$ 160,00` | Quitado (confirmado em 05/12/2026) |
+| **Energia CPFL (Outubro/2026)** | 24/10/2026 | `R$ 400,00` [Confirmar] | Quitado (confirmado em 05/12/2026) |
+| **Carlos Empréstimo 2 (9/10)** | 30/10/2026 | `R$ 765,00` | Quitado (confirmado em 05/12/2026 — Carlos 100% quitado) |
+| **Água DAE (Outubro/2026)** | 10/10/2026 | `R$ 150,00` [Confirmar] | Quitado (confirmado em 05/12/2026 — DAE em dia) |
 | **Energia CPFL (Setembro/2026)** | 24/09/2026 | `R$ 400,00` [Confirmar] | Pago em 20/10/2026 |
 | **Acordo Lis Itaú Ariadne (2/11)** | 22/09/2026 | `R$ 58,20` | Débito automático "Crediario Autom 02/11" em 06/10/2026 (orig. R$ 56,63 + juros) |
 | **Energia CPFL (Julho/2026)** | 24/07/2026 | `R$ 478,14` | Pago em 25/08/2026 |

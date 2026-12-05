@@ -4,30 +4,29 @@ Este arquivo centraliza o acompanhamento financeiro exclusivo da Loja Shopee, se
 
 ---
 
-## 📊 Resultado Financeiro do Mês (Novembro/2026)
+## 📊 Resultado Financeiro do Mês (Dezembro/2026)
 
 | Indicador | Valor | Observações |
 | :--- | :---: | :--- |
 | **(+) Saques Depositados (Shopee)** | `R$ 0,00` | Total acumulado de saques reais depositados |
-| **(-) Custos Operacionais Aportados** | `R$ 0,00` | Filamentos Carol pendente no mês |
-| **(-) Parcelas de Equipamentos (3D)** | `R$ 0,00` | Impressora Eliana (11/12) pendente no mês |
-| **(-) Acordos / Dívidas da Loja** | `R$ 0,00` | Acordo Shopee (3/3 - última!) pendente no mês |
+| **(-) Custos Operacionais Aportados** | `R$ 0,00` | Filamentos Carol `[FIM]` pendente no mês |
+| **(-) Parcelas de Equipamentos (3D)** | `R$ 0,00` | Impressora 3D (12/12 `[FIM]` — **pagar para Carol!**) pendente no mês |
+| **(-) Acordos / Dívidas da Loja** | `R$ 0,00` | Acordo Shopee (3/3) 100% quitado em Novembro/2026 `[FIM]` |
 | **(=) Resultado Real Atual da Loja** | **`R$ 0,00`** | Sem saques ou custos pagos registrados até o momento |
 
 ---
 
-## 💸 Tabela de Custos e Despesas da Loja (Novembro/2026)
+## 💸 Tabela de Custos e Despesas da Loja (Dezembro/2026)
 
 | Data | Categoria | Descrição do Item | Valor | Pagador / Origem |
 | :---: | :--- | :--- | :---: | :--- |
-| 20/11/2026 | 🖨️ Equipamentos | Impressora Eliana (Parcela 11/12) | `R$ 338,58` | [Pendente] |
-| 20/11/2026 | 🧵 Insumos (Filamento) | Filamentos Carol (Parcela Novembro) | `R$ 91,30` | [Pendente] |
-| 26/11/2026 | 🛍️ Acordo / Dívida | Acordo Shopee (Parcela 3/3) [FIM] | `R$ 300,00` | [Pendente] |
-| **TOTAL CUSTOS PREVISTOS** | - | - | **`R$ 729,88`** | - |
+| 20/12/2026 | 🖨️ Equipamentos | Impressora 3D — **PAGAR PARA CAROL** (Parcela 12/12) [FIM] | `R$ 338,58` | [Pendente] |
+| 20/12/2026 | 🧵 Insumos (Filamento) | Filamentos Carol (Parcela Dezembro) [FIM] | `R$ 91,30` | [Pendente] |
+| **TOTAL CUSTOS PREVISTOS** | - | - | **`R$ 429,88`** | - |
 
 ---
 
-## 💰 Tabela de Saques Depositados da Shopee (Novembro/2026)
+## 💰 Tabela de Saques Depositados da Shopee (Dezembro/2026)
 
 | Data | Identificação / Pedidos | Valor Depositado | Conta de Destino | Observações |
 | :---: | :--- | :---: | :--- | :--- |
@@ -37,6 +36,28 @@ Este arquivo centraliza o acompanhamento financeiro exclusivo da Loja Shopee, se
 ---
 
 ## 📜 Histórico de Meses Anteriores
+
+### 📅 Novembro/2026
+* **Resumo:** Saques: `R$ 0,00` | Custos: `R$ 729,88` | Impressora Eliana (11/12): `R$ 338,58` | Acordo Shopee (3/3): `R$ 300,00` [FIM] | Lucro Líquido: **`- R$ 729,88`**
+
+<details>
+<summary>Clique para ver detalhes de Novembro/2026</summary>
+
+#### Custos e Despesas:
+| Data | Categoria | Descrição do Item | Valor | Pagador / Origem |
+| :---: | :--- | :--- | :---: | :--- |
+| 20/11/2026 | 🖨️ Equipamentos | Impressora Eliana (Parcela 11/12) | `R$ 338,58` | Pago em Novembro/2026 |
+| 20/11/2026 | 🧵 Insumos (Filamento) | Filamentos Carol (Parcela Novembro) | `R$ 91,30` | Pago em Novembro/2026 |
+| 26/11/2026 | 🛍️ Acordo / Dívida | Acordo Shopee (Parcela 3/3) [FIM] | `R$ 300,00` | Quitado em Novembro/2026 [FIM] |
+| **TOTAL CUSTOS** | - | - | **`R$ 729,88`** | - |
+
+#### Saques Depositados:
+| Data | Identificação / Pedidos | Valor Depositado | Conta de Destino | Observações |
+| :---: | :--- | :---: | :--- | :--- |
+| - | - | `R$ 0,00` | - | Sem saques registrados |
+| **TOTAL SAQUES** | - | **`R$ 0,00`** | - | - |
+
+</details>
 
 ### 📅 Outubro/2026
 * **Resumo:** Saques: `R$ 0,00` | Custos: `R$ 729,88` | Impressora Eliana (10/12): `R$ 338,58` | Acordo Shopee (2/3): `R$ 300,00` | Lucro Líquido: **`- R$ 729,88`**

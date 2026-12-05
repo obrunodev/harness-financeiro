@@ -8,9 +8,9 @@ Este arquivo registra os valores emprestados por familiares ou terceiros que nã
 
 | Credor | Saldo Devedor | Última Atualização |
 | :--- | :---: | :---: |
-| **Mãe** | `R$ 8.014,90` | 06/10/2026 |
+| **Mãe** | `R$ 7.874,90` | Novembro/2026 |
 | **Vando** | `R$ 9.790,00` | 15/12/2025 |
-| **TOTAL GERAL** | **`R$ 17.804,90`** | - |
+| **TOTAL GERAL** | **`R$ 17.664,90`** | - |
 
 ---
 
@@ -48,9 +48,10 @@ Tabela de valores emprestados ou contas pagas diretamente pela Mãe.
 | Setembro/2026 | Amortização Empréstimo (Parcela 1/6) | Amortização (Out) | `R$ 140,00` | `R$ 8.354,90` |
 | 06/10/2026 | Devolução Empréstimo Urgência | Amortização (Out) | `R$ 200,00` | `R$ 8.154,90` |
 | 06/10/2026 | Amortização Empréstimo (Parcela 2/6) | Amortização (Out) | `R$ 140,00` | `R$ 8.014,90` |
+| Novembro/2026 | Amortização Empréstimo (Parcela 3/6) | Amortização (Out) | `R$ 140,00` | `R$ 7.874,90` |
 
 > [!NOTE]
-> **Empréstimo de urgência (R$ 200,00 - 15/09/2026):** Devolvido/quitado com sucesso em 06/10/2026. Restam **4 parcelas** de R$ 140,00 do empréstimo de 6 parcelas.
+> **Empréstimo de urgência (R$ 200,00 - 15/09/2026):** Devolvido/quitado com sucesso em 06/10/2026. Restam **3 parcelas** de R$ 140,00 do empréstimo de 6 parcelas (4/6 a 6/6).
 
 ---
 

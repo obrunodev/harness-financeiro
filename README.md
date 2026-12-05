@@ -16,7 +16,7 @@ Bem-vindo ao seu sistema de controle financeiro simplificado em Markdown. Este r
 
 ---
 
-## 📈 Resumo Geral (Novembro/2026)
+## 📈 Resumo Geral (Dezembro/2026)
 
 > [!NOTE]
 > Os valores abaixo são calculados com base nos lançamentos atuais dos arquivos correspondentes.
@@ -24,10 +24,10 @@ Bem-vindo ao seu sistema de controle financeiro simplificado em Markdown. Este r
 | Indicador | Valor Atual | Status / Observação |
 | :--- | :---: | :--- |
 | **Ganhos Mensais** | `R$ 12.215,00` | Renda familiar total cadastrada em [casa.md](file:///home/bruno/dev/pessoal/financeiro/casa.md) |
-| **Total Contas Mensais** | `R$ 5.834,37` | Despesas fixas conhecidas (inclui parcelas e acordos) |
-| **Saldo Mensal Estimado** | `R$ 6.380,63` | Saldo líquido estimado para o mês (Ganhos - Contas) |
-| **Contas em Atraso** | `R$ 2.871,63` | Total acumulado de contas vencidas e pendentes de pagamento |
-| **Dívidas Consolidadas** | `R$ 17.804,90` | Dívida total ativa acumulada (Mãe: `R$ 8.014,90` \| Vando: `R$ 9.790,00`) |
+| **Total Contas Mensais** | `R$ 4.904,27` | Despesas fixas conhecidas (inclui parcelas, acordos ativos e Google AI R$ 999,90) |
+| **Saldo Mensal Estimado** | `R$ 7.310,73` | Saldo líquido estimado para o mês (Ganhos - Contas) |
+| **Contas em Atraso** | `R$ 1.876,63` | Total acumulado de contas vencidas e pendentes de pagamento |
+| **Dívidas Consolidadas** | `R$ 17.664,90` | Dívida total ativa acumulada (Mãe: `R$ 7.874,90` \| Vando: `R$ 9.790,00`) |
 
 ---
 
