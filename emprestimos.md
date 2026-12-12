@@ -14,6 +14,20 @@ Este arquivo registra os valores emprestados por familiares ou terceiros que nã
 
 ---
 
+<!-- painel:plano_quitacao:inicio -->
+## 🗓️ Plano de Quitação
+
+> [!NOTE]
+> Gerado por `scripts/painel.py` a partir de `dados/dividas_plano.csv`. Para combinar um plano, preencha valor mensal e início lá.
+
+| Credor | Saldo Devedor | Plano ativo | Previsão de quitação |
+| :--- | :---: | :--- | :--- |
+| **Mãe** | `R$ 7.874,90` | R$ 140,00/mês até Fev/27 | Sem previsão: o plano atual não cobre o saldo todo |
+| **Vando** | `R$ 9.790,00` | Nenhum [preencher] | Sem previsão: falta combinar um plano |
+<!-- painel:plano_quitacao:fim -->
+
+---
+
 ## 👩‍👦 1. Detalhamento: Mãe
 
 Tabela de valores emprestados ou contas pagas diretamente pela Mãe.
@@ -72,5 +86,7 @@ Tabela de valores emprestados/financiados pelo Vando (consertos de carro, etc.).
 
 ## 📌 Como usar
 1. **Novo Lançamento:** Adicione a linha na respectiva tabela do credor.
-2. **Atualização do Saldo:** Atualize a coluna "Saldo Acumulado" da tabela e o painel de **Resumo de Dívidas Ativas** no topo do arquivo.
+2. **Atualização do Saldo:** Atualize a coluna "Saldo Acumulado" da tabela e o painel de **Resumo de Dívidas Ativas** no topo do arquivo. Depois rode `python scripts/painel.py` (o README e a projeção se atualizam sozinhos).
 3. **Novo Credor:** Caso surja um novo credor, adicione uma nova tabela de detalhamento e insira-o no resumo geral.
+4. **Plano de quitação:** quando combinarem um valor mensal com um credor, registre em `dados/dividas_plano.csv` (credor, valor_mensal, inicio, fim). O plano é o que tira a família do degrau 2 da escada.
+5. **Por que não antecipar:** estas dívidas não têm juros. Na conta pura, guardar rende mais do que antecipar. Mas elas têm custo na relação e hoje são o crédito de emergência da família. Por isso a regra é um plano fixo combinado e cumprido, não quitação antecipada antes da reserva existir.

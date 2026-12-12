@@ -1,35 +1,48 @@
 # 🤖 Instruções para Agentes de IA (Agent Harness)
 
-Este repositório é um sistema de controle financeiro pessoal gerenciado com assistência de Inteligência Artificial. Para garantir precisão matemática, consistência de dados e prevenir erros históricos do modelo, este ambiente possui um **Agent Harness** composto por regras declarativas e validações mecânicas.
+Este repositório é o sistema de controle financeiro da família (Bruno, Ari e Ethan), operado com ajuda de IA. Para garantir precisão matemática e consistência, ele tem um **Agent Harness**: regras declarativas, dados estruturados e scripts determinísticos. O objetivo não é só controlar: é **dar visão do futuro** e **ensinar o casal a decidir** o que fazer com a sobra.
 
 ---
 
 ## ⚡ Regras Fundamentais de Operação
 
-1. **Consulte o Harness antes de editar:**
-   * [`rules.md`](file:///home/bruno/dev/pessoal/financeiro/.agents/rules.md) — Regras de negócio, guardrails e a tabela de **Fonte Única de Verdade (SSOT)**.
-   * [`skills.md`](file:///home/bruno/dev/pessoal/financeiro/.agents/skills.md) — Procedimentos operacionais passo a passo para pagamentos, novos acordos e virada de mês.
-   * [`specs.md`](file:///home/bruno/dev/pessoal/financeiro/.agents/specs.md) — Convenções de tags (`[Variável]`, `[preencher]`, `[Confirmar]`, 🛒, etc.).
+1. **Consulte o harness antes de editar:**
+   * [`.agents/rules.md`](.agents/rules.md) — regras de negócio e tabela de **Fonte Única de Verdade**.
+   * [`.agents/skills.md`](.agents/skills.md) — passo a passo: pagamento, gasto, receita, extrato, fechamento, virada, plano de dívida, conselheiro de compras, ensino.
+   * [`.agents/specs.md`](.agents/specs.md) — tags, formato dos `.md` e colunas dos CSV em `dados/`.
 
-2. **Validação Mecânica Obrigatória:**
-   Sempre que alterar qualquer arquivo financeiro (`contas_mensais.md`, `casa.md`, `contas_atrasadas.md`, `emprestimos.md`, `shopee.md`, `planejamento.md` ou `README.md`), você **DEVE executar a ferramenta de auditoria mecânica**:
+2. **Edite só as fontes.** Tudo entre `<!-- painel:NOME:inicio -->` e `<!-- painel:NOME:fim -->` é gerado. Depois de editar uma fonte:
    ```bash
-   python3 scripts/audit.py
+   python scripts/painel.py
    ```
-   * Se o script retornar código `0` (`STATUS: SUCESSO INTEGRAL`), a edição foi consistente e validada.
-   * Se o script reportar divergências ou código `1`, você deve corrigir a divergência nos arquivos antes de finalizar a resposta ao usuário.
 
-3. **Automação da Virada de Mês:**
-   Para virar o ciclo mensal, utilize o script automatizado:
+3. **Validação mecânica obrigatória.** Depois de qualquer alteração financeira:
    ```bash
-   # Simular a virada e ver alertas de parcelas/atrasos:
-   python3 scripts/virar_mes.py --dry-run
-
-   # Executar a rolagem mecânica de parcelas e datas:
-   python3 scripts/virar_mes.py
+   python scripts/audit.py
    ```
-   Após a virada mecânica, revise contas variáveis (Água, CPFL), atualize o diagnóstico narrativo em `planejamento.md` e rode `python3 scripts/audit.py`.
+   * `STATUS: SUCESSO INTEGRAL` (código 0): edição consistente.
+   * Qualquer erro (código 1): corrija a causa antes de responder ao usuário.
 
-4. **Tags de Incerteza (Anti-Alucinação):**
-   * Nunca invente datas ou valores ausentes. Use `[preencher]` para campos vazios e `[Confirmar]` para estimativas.
-   * Ao final de cada resposta, sempre liste itens que ainda precisam de confirmação do usuário.
+4. **Gastos e receitas são registrados, não estimados:**
+   ```bash
+   python scripts/lancar.py gasto <valor> "<descrição>" [--categoria X] [--loja]
+   python scripts/lancar.py receita <bruno|ari|loja|outros> <valor>
+   python scripts/lancar.py saldo "<conta>" <valor> [--tipo reserva]
+   python scripts/importar_extrato.py <arquivo.csv|ofx> --conta "<conta>" [--cartao] [--dry-run]
+   ```
+
+5. **Fechamento e virada de mês:**
+   ```bash
+   python scripts/fechamento.py --salvar     # sobra real e distribuição sugerida
+   python scripts/virar_mes.py --dry-run     # simula: mostra não pagas, quitações e alertas
+   python scripts/virar_mes.py               # aplica (move não pagas para atrasadas, calcula parcelas)
+   ```
+   Depois da virada: conferir as contas variáveis, reescrever o diagnóstico de `planejamento.md` e rodar a auditoria.
+
+6. **Visão do futuro:** `python scripts/projecao.py` (também roda junto com o painel) gera `projecao.md` com 12 meses em três cenários.
+
+7. **Tags de incerteza (anti-alucinação):** nunca invente datas ou valores. Use `[preencher]` para ausentes e `[Confirmar]` para estimativas, e liste esses itens ao final de cada resposta.
+
+8. **Ensine com os números deles.** Quando um gatilho de [`educacao/README.md`](educacao/README.md) acontecer, apresente a lição em poucas linhas. Sobre investimentos, apresente critérios e informação pública com data; não é recomendação.
+
+> Windows: use `python` ou `py` no lugar de `python3`. Os scripts só usam a biblioteca padrão do Python 3.8+.

@@ -1,0 +1,6 @@
+mes,descricao,valor,tipo,confirmado,obs
+12,13º salário do Bruno,,entrada,n,[Confirmar] se é CLT e o valor proporcional
+12,Natal e presentes,,saida,n,[preencher] quanto querem gastar
+1,Material escolar e uniforme do Ethan,,saida,n,[preencher]
+4,Imposto de renda (declaração),0,lembrete,s,Prazo da declaração de IR (abril/maio)
+5,DASN-SIMEI (declaração anual do MEI),0,lembrete,s,Sem custo. Entregar até o fim de maio. Sem ela não dá para emitir DAS

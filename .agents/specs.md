@@ -1,6 +1,6 @@
-# 📐 Specs — Formato dos Arquivos e Tags
+# 📐 Specs — Formato dos Arquivos, Tags e Dados
 
-Referência rápida de convenções usadas nos arquivos `.md` deste repositório. Mantenha esses formatos consistentes em qualquer edição.
+Referência de convenções. Mantenha esses formatos em qualquer edição; os scripts dependem deles.
 
 ---
 
@@ -8,56 +8,66 @@ Referência rápida de convenções usadas nos arquivos `.md` deste repositório
 
 | Tag | Significado | Onde aparece |
 |---|---|---|
-| `[Variável]` | O valor muda todo mês (ex: água, luz) — precisa ser conferido mensalmente, nunca copiado do mês anterior sem checar | `contas_mensais.md` |
-| `[preencher]` | Dado ausente (valor ou data) que o usuário ainda não informou | Qualquer arquivo |
-| `[Confirmar]` | Valor estimado pela IA, ainda não validado pelo usuário | Qualquer arquivo |
-| 🛒 [Loja Shopee] | O gasto/parcela pertence ao negócio da loja — deve ser espelhado em `shopee.md` | `contas_mensais.md` |
-| `(N/M)` | Parcela N de um total de M parcelas | `contas_mensais.md` |
-| `[FIM]` | Última parcela atingida / conta totalmente quitada | `contas_mensais.md` |
-| `[PAGO]` / `[PAGO DD/MM]` | Marcação de status na tabela de projeção de parcelas (independente do checklist) | `contas_mensais.md` |
-| `[x]` / `[ ]` | Checkbox de pago/pendente no checklist mensal | `contas_mensais.md` |
+| `[Variável]` | Valor muda todo mês (água, luz, DAS) — conferir a fatura, nunca copiar sem checar | `contas_mensais.md` |
+| `[preencher]` | Dado ausente que o usuário ainda não informou | Qualquer arquivo |
+| `[Confirmar]` | Valor estimado, ainda não validado | Qualquer arquivo |
+| 🛒 [Loja Shopee] | Gasto/parcela da loja — espelhado em `shopee.md` | `contas_mensais.md` |
+| `(N/M)` | Parcela N de M (calculada a partir de `dados/contas.csv`) | `contas_mensais.md` |
+| `[FIM]` | Última parcela (aparece na projeção; nunca deve ficar no checklist depois da virada) | Projeções |
+| `[x]` / `[ ]` | Pago / pendente no checklist do mês | `contas_mensais.md` |
+| `<!-- painel:NOME:inicio -->` … `<!-- painel:NOME:fim -->` | Bloco gerado por `scripts/painel.py`. Não editar à mão | README, casa, contas_mensais, planejamento, emprestimos, sonhos |
 
 ---
 
-## `contas_mensais.md`
+## Arquivos `.md`
 
-- **Cabeçalho de seção principal:** `## 📈 Contas de MÊS/AAAA` — deve sempre refletir o mês corrente.
-- **Checklist (seção 1 e 2):** cada linha precisa ter: nome da conta, valor, dia de vencimento. Parcelas precisam do formato `(N/M)`. Ao pagar, apenas marcar `[x] *(Pago em DD/MM)*`.
-- **Tabela de Projeção de Parcelas:** uma coluna por acordo parcelado ativo, uma linha por mês, até o mês de término (`[FIM]`).
-- **Seção "Informações Gerais & Pendências":** lista concisa de itens com `[preencher]`.
-- **Seção "Metadados dos Acordos e Regras Fixas":** guarda exclusivamente os metadados fixos dos acordos (início, total de parcelas, destinatários especiais). **PROIBIDO duplicar texto aqui ao pagar contas rotineiras** — o checklist já é a fonte do pagamento.
+### `contas_mensais.md`
+- `## 📈 Contas de MÊS/AAAA` — sempre o mês corrente (atualizado pelo `virar_mes.py`).
+- Checklist: `- [ ] **Nome** (N/M) [tags] — `R$ X` — Vence dia **DD**`. Ao pagar: `[x] *(Pago em DD/MM/AAAA)*`. O nome deve bater com `nome` em `dados/contas.csv` (sem o mês entre parênteses).
+- Blocos gerados: `orcamento`, `projecao_parcelas`, `pendencias`.
+- "Metadados dos Acordos": leitura rápida; a fonte é `dados/contas.csv`.
+- "🏁 Contas Quitadas": histórico preenchido pelo `virar_mes.py`.
 
-## `contas_atrasadas.md`
+### `contas_atrasadas.md`
+- "Painel de Pendências Ativas": uma linha por conta vencida, discriminada por mês, com linha `TOTAL EM ATRASO`.
+- Quitou: mover para "Histórico de Contas Quitadas (Atrasos)".
 
-- Tabela "Painel de Pendências Ativas": uma linha por conta vencida, discriminada individualmente por mês de vencimento.
-- Quando uma conta atrasada for quitada, mover para o histórico de quitadas.
+### `casa.md`
+- Blocos gerados: `ganhos` (de `premissas.json` + `receitas.csv`), `fluxo`, `saldos` (de `saldos.csv`), `pipeline_ari` (de `projetos_ari.csv`).
 
-## `casa.md`
+### `shopee.md`
+- Mês ativo no topo (Resultado, Custos, Saques) + histórico em `<details>`. O `virar_mes.py` arquiva e abre o mês novo.
+- Todo item 🛒 do checklist tem linha na tabela de custos do mês.
 
-- Ganhos: uma linha por membro/fonte de renda + linha de TOTAL.
-- Fluxo de Caixa Mensal Consolidado: Ganhos Totais − Total Contas Mensais (fixas orçadas).
-- Saldo Real em Conta: dinheiro disponível hoje.
+### `emprestimos.md`
+- Uma tabela por credor com Saldo Acumulado; resumo no topo com TOTAL GERAL. Bloco gerado `plano_quitacao`.
 
-## `shopee.md`
+### `planejamento.md`
+- Diagnóstico narrativo (manual, reescrito todo mês), bloco `obrigacoes`, bloco `cenarios`, Alertas Críticos (só riscos reais) e Plano de Ação.
+- **Proibido** recriar o checklist inteiro aqui.
 
-- Estrutura por mês: seção do mês ativa no topo + histórico de meses anteriores arquivados em `<details>`.
-- Todo custo com tag 🛒 em `contas_mensais.md` deve ter linha correspondente aqui.
+### `sonhos_e_objetivos.md`
+- Blocos gerados `escada` e `parcela_fantasma`; tabela manual de objetivos.
 
-## `emprestimos.md`
+### `projecao.md` e `fechamentos/AAAA-MM.md`
+- Gerados por `projecao.py` (via painel) e `fechamento.py --salvar`. Não editar.
 
-- Uma tabela de detalhamento por credor com coluna de Saldo Acumulado.
-- Resumo no topo reflete o saldo mais recente de cada credor + total geral.
+---
 
-## `planejamento.md`
+## Dados (`dados/`)
 
-- **Modelo Enxuto e Estratégico:** **PROIBIDO recriar tabela espelho de todas as contas normais** (o acompanhamento rotineiro pertence a `contas_mensais.md`).
-- Estrutura:
-  1. Diagnóstico de Caixa e Resumo de Obrigações (totais consolidados).
-  2. Projeção de Cenários.
-  3. Painel de **Alertas Críticos & Foco Imediato** (apenas contas com risco real de corte de serviço, quebra de renegociação ou promessas de prazo).
-  4. Plano de Ação Estratégico.
-- Pagamentos normais que não sejam alertas críticos **NÃO devem provocar edição neste arquivo**.
+Separador vírgula, decimal com **ponto** (`1840.00`), datas `AAAA-MM-DD`, meses `AAAA-MM`, UTF-8.
 
-## `README.md`
-
-- É o painel-índice — nunca deve ter números que não existam em outro arquivo-fonte. Se um valor aparece aqui, ele tem que vir de algum lugar rastreável.
+| Arquivo | Colunas | Observações |
+|---|---|---|
+| `contas.csv` | `id,nome,tipo,valor,dia,inicio,parcelas,fim,categoria,entidade,essencial,destinatario_final,obs` | `tipo`: fixa, variavel, parcelada (exige inicio+parcelas), temporaria (exige fim). `entidade`: casa, loja, ari. `essencial`: s/n |
+| `categorias.csv` | `categoria,orcamento,essencial,entidade,obs` | Orçamento vazio = ainda não definido. Essenciais entram no custo essencial da reserva |
+| `lancamentos/AAAA-MM.csv` | `data,descricao,valor,tipo,categoria,quem,entidade,conta,origem,id` | `valor` sempre positivo; `tipo`: saida/entrada; `id` evita duplicidade |
+| `receitas.csv` | `data,fonte,valor,conta,obs` | `fonte`: chaves de `premissas.json` (bruno, ari, loja) ou outros |
+| `saldos.csv` | `data,conta,titular,saldo,tipo,obs` | Um registro por conta por data; vale o mais recente. `tipo`: corrente, reserva, caixinha |
+| `projetos_ari.csv` | `cliente,descricao,valor_total,status,data_prevista,valor_recebido,obs` | `status`: proposta, fechado, em andamento, recebido, perdido |
+| `sazonais.csv` | `mes,descricao,valor,tipo,confirmado,obs` | `mes`: `12` (todo ano) ou `2026-12`. `tipo`: entrada, saida, lembrete |
+| `dividas_plano.csv` | `credor,valor_mensal,inicio,fim,obs` | `credor` igual ao nome em `emprestimos.md` |
+| `regras_categoria.csv` | `padrao,categoria,entidade` | `padrao` é regex sem diferenciar maiúsculas; vale a primeira que casar |
+| `premissas.json` | `renda` (por fonte: nome, origem, tipo, conservador, base, otimista, obs), `das_regularizado`, `parcela_fantasma_desde`, `mini_reserva_meses`, `meta_reserva_meses`, `regra_alocacao`, `limite_compra_espera_48h` | |
+| `estado.json` | `ultima_virada` | Mantido pelo `virar_mes.py` (trava contra virada repetida) |

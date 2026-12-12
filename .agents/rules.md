@@ -1,81 +1,93 @@
 # ⚙️ Regras Gerais para a IA
 
-Este arquivo complementa (não substitui) as seções "Regras de Operação" que já existem no final de cada arquivo `.md` do repositório. Ele existe porque, na prática, várias inconsistências já ocorreram por falta de um checklist único de propagação. Leia isto antes de fazer qualquer edição financeira.
+Este arquivo complementa as seções "Regras de Operação" no final de cada `.md`. Várias regras abaixo nasceram de erros que já aconteceram; o "porquê" está registrado para não se repetir. Leia antes de qualquer edição financeira.
 
 ---
 
-## 1. Fonte única de verdade (evitar números divergentes)
+## 1. Fonte única de verdade
 
-| Métrica | Onde é calculada (fonte) | Onde é espelhada (deve bater sempre) |
+Desde a reestruturação de 10/11/2026, os totais que antes eram copiados à mão entre arquivos são **gerados** pelo `scripts/painel.py`, entre os marcadores `<!-- painel:NOME:inicio -->` e `<!-- painel:NOME:fim -->`. A IA edita só as fontes.
+
+| Informação | Fonte (onde editar) | Onde aparece (gerado) |
 |---|---|---|
-| Total Contas Mensais | Soma dos itens **não-variáveis e não-quitados** em `contas_mensais.md` | `casa.md` (Fluxo de Caixa) e `README.md` (Resumo Geral) |
-| Saldo Mensal Estimado | Ganhos Totais − Total Contas Mensais | `casa.md` e `README.md` |
-| Contas em Atraso | Soma da tabela "Painel de Pendências Ativas" em `contas_atrasadas.md` | `README.md` e `planejamento.md` |
-| Dívidas Consolidadas | Soma dos saldos acumulados por credor em `emprestimos.md` | `README.md` |
-| Resultado da Loja Shopee | Saques − Custos − Equipamentos em `shopee.md` | Nenhum outro arquivo replica o valor, mas custos com tag 🛒 devem existir também em `contas_mensais.md` |
+| Metadados de contas e parcelas (valor, dia, início, nº de parcelas, fim, destinatário final) | `dados/contas.csv` | Projeção de parcelas, projeção de caixa, virada de mês |
+| Pagamento do mês | Checkbox `[x]` em `contas_mensais.md` | Fechamento, projeção de parcelas (✅) |
+| Total Contas Mensais | Soma dos itens não-variáveis do checklist | README, casa, planejamento |
+| Contas em Atraso | Tabela "Painel de Pendências Ativas" em `contas_atrasadas.md` | README, planejamento, escada |
+| Dívidas Consolidadas | Resumo no topo de `emprestimos.md` | README, projeção, escada |
+| Planos de pagamento de dívida | `dados/dividas_plano.csv` | emprestimos (plano), projeção, escada |
+| Renda planejada (3 cenários) | `dados/premissas.json` | casa (ganhos), README, projeção |
+| Renda recebida | `dados/receitas.csv` | casa, fechamento |
+| Gastos do dia a dia | `dados/lancamentos/AAAA-MM.csv` | Orçamento em contas_mensais, fechamento, README |
+| Orçamento por categoria | `dados/categorias.csv` | Orçamento, projeção, custo essencial |
+| Saldos e reserva | `dados/saldos.csv` | casa (saldos), escada, fechamento |
+| Projetos da Ari | `dados/projetos_ari.csv` | casa (pipeline) |
+| Resultado da Loja Shopee | Tabelas de `shopee.md` | Nenhum outro arquivo replica |
 
-**Regra prática de eficiência:**
-- **Pagamento normal do mês:** Apenas marque `[x] *(Pago DD/MM)*` no checklist de `contas_mensais.md`. NÃO reescrever tabelas em `planejamento.md` nem duplicar texto em histórico.
-- **Propagação obrigatória:** Apenas quando envolver amortização de credor (`emprestimos.md` → `README.md`), alteração no painel de atrasos (`contas_atrasadas.md` → `README.md`), custos da Shopee (`contas_mensais.md` → `shopee.md`), ou na virada de mês.
-
----
+**Regra prática:**
+- Nunca edite texto entre marcadores `painel`. Edite a fonte e rode `python scripts/painel.py`.
+- **Pagamento normal do mês:** marque `[x] *(Pago em DD/MM/AAAA)*` no checklist. Só isso.
+- **Propagação que continua manual:** custos 🛒 também em `shopee.md` (regra 7) e amortizações em `emprestimos.md` (tabela do credor + resumo do topo, regra 8).
 
 ## 2. Contas totalmente quitadas saem do cálculo na hora
 
-Quando uma parcela atinge `(N/N)` (última parcela) e é paga:
-1. Marcar como `[FIM]` / "Totalmente Quitado".
-2. Remover a linha do checklist ativo de `contas_mensais.md` (mover o registro para "Histórico ou Notas Adicionais").
-3. **Recalcular o Total Contas Mensais na mesma hora** — não deixar a conta quitada inflando o total (já aconteceu com o Carlos Empréstimo 1).
+Quando a última parcela `(N/N)` é paga, a conta precisa sair do checklist (senão infla o total — já aconteceu com o Carlos Empréstimo 1, e o `virar_mes.py` antigo também deixava as `[FIM]` somando). O `virar_mes.py` atual faz isso sozinho e registra a conta em "🏁 Contas Quitadas". O `audit.py` dá erro se uma conta `[FIM]` ou já encerrada continuar no checklist.
 
-## 3. Toda conta parcelada precisa de metadados completos
+## 3. Toda conta parcelada precisa de metadados completos em `dados/contas.csv`
 
-Nunca cadastre uma parcela sem: **valor**, **dia de vencimento**, **data de início (mês/ano da 1ª parcela)** e **número total de parcelas**. Sem isso é impossível saber qual parcela está ativa em cada mês (já aconteceu com Acordo Lis Itaú e Acordo Cartão Ariadne — a IA presumiu incorretamente qual parcela estava ativa).
+Nunca cadastre uma parcela sem: **valor**, **dia de vencimento**, **mês da 1ª parcela (`inicio`)** e **número total de parcelas**. Sem isso é impossível saber qual parcela está ativa em cada mês (já aconteceu com Acordo Lis Itaú e Acordo Cartão Ariadne).
 
-Sempre que possível, mantenha a contagem de parcela **em sincronia real** com a linha do tempo (mês de início + número da parcela), e não apenas com o que está marcado `[x]` no checklist — o checklist pode ficar desatualizado se ninguém "virar o mês" nele.
+A parcela de cada mês é **calculada** (`inicio` + mês corrente), não incrementada. O `audit.py` dá erro se o `(N/M)` do checklist divergir do calculado, e o `virar_mes.py` corrige sozinho.
 
 ## 3.1. Cuidado ao interpretar "pagamento duplo" no mesmo dia
 
-Quando duas parcelas do mesmo acordo são pagas na mesma data, **não presuma automaticamente que a segunda é um adiantamento** ("antecipada"). Investigue: pode ser que a primeira estava simplesmente **em atraso** (não registrada como tal) e a segunda é a parcela normal do mês corrente. Já aconteceu com Carlos 2, Carlos 3, Notebook Ari e Impressora Eliana — a IA rotulou incorretamente como "antecipação" quando na verdade eram atrasos de Agosto/2026 quitados junto com a parcela normal de Setembro/2026. Pergunte ao usuário se não tiver certeza — a diferença muda completamente o diagnóstico (atraso = problema de rastreio; antecipação = decisão proativa do usuário).
+Quando duas parcelas do mesmo acordo são pagas na mesma data, **não presuma que a segunda é adiantamento**. Pode ser que a primeira estava em atraso. Já aconteceu com Carlos 2, Carlos 3, Notebook Ari e Impressora Eliana (atrasos de Agosto/2026 quitados junto com Setembro/2026). Pergunte ao usuário se não tiver certeza: atraso é problema de rastreio; antecipação é decisão proativa.
 
-## 4. Contas variáveis (Água, CPFL, etc.) precisam de conferência TODO mês, sem exceção
+## 4. Contas variáveis precisam de conferência TODO mês
 
-Esse foi o erro mais recorrente: contas variáveis (sem valor fixo) ficaram sem ser rastreadas em meses seguidos porque não há um lembrete automático. Regra:
-- Toda conta marcada `[Variável]` deve aparecer no checklist do mês corrente **mesmo que o valor ainda não seja conhecido** (use `R$ [preencher]` ou uma estimativa com `[Confirmar]`).
-- Se o usuário não confirmar status de pagamento até a virada do mês, ela **deve** ser movida para `contas_atrasadas.md` — nunca deve simplesmente desaparecer do controle.
-- No início de cada nova sessão que envolva "virar o mês", pergunte explicitamente: "as contas variáveis do mês passado (Água, CPFL, etc.) foram pagas?"
+Contas `[Variável]` (Água, CPFL, DAS) sempre aparecem no checklist, com estimativa `[Confirmar]` até o valor da fatura ser informado. Se não forem marcadas como pagas até a virada, o `virar_mes.py` as move para `contas_atrasadas.md`. Ao virar o mês, pergunte: "as contas variáveis do mês passado foram pagas? Qual o valor da fatura deste mês?"
 
 ## 5. Nunca invente dado crítico — sinalize
 
-Valores ou datas desconhecidos usam `[preencher]` (dado ausente) ou `[Confirmar]` (estimativa a validar). Nunca escreva um valor definitivo sem essas tags quando ele foi estimado por você, e sempre liste esses itens ao final da interação (regra já existente no `README.md`, reforçada aqui).
+Valores ou datas desconhecidos usam `[preencher]` (ausente) ou `[Confirmar]` (estimativa). Liste esses itens ao final de cada interação.
 
-## 6. Rotina de virada de mês (checklist obrigatório)
+## 6. Rotina de virada de mês
 
-Ao perceber que o mês virou (ou que o usuário está tratando o mês seguinte como corrente), execute nesta ordem — ver detalhes em `skills.md#virar-o-mes`:
-1. Conferir quais contas fixas/parceladas do mês anterior ficaram sem pagamento confirmado → mover para `contas_atrasadas.md`.
-2. Avançar o número de todas as parcelas ativas (usando os metadados da regra 3, não só o checklist).
-3. Atualizar o cabeçalho de mês em `contas_mensais.md`, `casa.md` e `README.md` para o novo mês.
-4. Recalcular Total Contas Mensais, Saldo Mensal Estimado, Contas em Atraso.
-5. Reescrever o diagnóstico de `planejamento.md` para o novo mês (não é só trocar números, é um resumo textual — ver `skills.md`).
-6. Rodar uma auditoria de divergências (ver `skills.md#auditoria`) antes de finalizar.
+Ver `skills.md#virar-o-mes`. Resumo: fechamento → simulação → confirmar não pagas → virada → variáveis → reescrever `planejamento.md` → auditoria. O cabeçalho de mês de `planejamento.md` **não** é atualizado pelo script de propósito: a auditoria só passa depois que o diagnóstico narrativo for reescrito.
 
 ## 7. Custos da Loja Shopee (🛒) são lançados em dois lugares
 
-Qualquer item marcado 🛒 em `contas_mensais.md` (parcela de equipamento, insumo, etc.) deve **também** virar uma linha na tabela de custos de `shopee.md` do mês correspondente, com o resultado do mês recalculado.
+Item 🛒 em `contas_mensais.md` também vira linha na tabela de custos do mês em `shopee.md` (o `audit.py` confere). Gastos de loja que não são boleto (Uber Envios, filamento avulso, anúncios, embalagem) entram nos lançamentos com `entidade=loja` (`lancar.py gasto ... --loja`), para não poluir o orçamento da casa.
 
-## 8. Empréstimos informais (Mãe/Vando) e outras dívidas pessoais
+## 8. Empréstimos informais (Mãe, Vando) e outras dívidas pessoais
 
-- Toda movimentação em `emprestimos.md` atualiza a tabela de detalhamento **e** o resumo de saldo no topo do arquivo **e** o total em `README.md`.
-- Se o usuário mencionar uma promessa de pagamento com prazo (ex: "prometi pagar até o fim de semana"), registre isso como prioridade alta em `planejamento.md`, mesmo que o valor não tenha vencimento fixo formal no sentido de "conta".
+- Toda movimentação em `emprestimos.md` atualiza a tabela do credor **e** o resumo do topo. Depois, `python scripts/painel.py`.
+- Promessa de pagamento com prazo vira prioridade alta em `planejamento.md`.
+- Valor mensal combinado com um credor vai para `dados/dividas_plano.csv`. Sem plano, a escada não passa do degrau 2.
 
-## 9. Ao fazer uma auditoria de divergências
+## 9. Auditoria de divergências
 
-Releia TODOS os arquivos do zero (não confie em memória de conversas antigas) e cruze os valores usando a tabela da Regra 1. Ver processo detalhado em `skills.md#auditoria`.
+Releia os arquivos do zero (não confie em memória de conversas antigas) e rode `python scripts/audit.py`.
 
-## 10. Validação Mecânica Obrigatória (`scripts/audit.py`)
+## 10. Validação mecânica obrigatória
 
-Após qualquer alteração financeira no repositório (pagamento, inclusão de despesa, alteração de dívida ou virada de mês), **SEMPRE execute no terminal:**
-```bash
-python3 scripts/audit.py
-```
-Essa ferramenta determinística valida os cálculos e garante que a tabela de SSOT da Regra 1 está 100% íntegra. Não finalize uma edição sem que o retorno do script seja `STATUS: SUCESSO INTEGRAL`.
+Depois de qualquer alteração financeira, rode `python scripts/audit.py` e só conclua com `STATUS: SUCESSO INTEGRAL`. Além dos espelhos, ele valida os CSV de `dados/`, as parcelas do checklist, os itens 🛒 e se os blocos gerados estão atualizados.
 
+## 11. Renda variável: contas fixas só no salário do Bruno
+
+Duas das três rendas da casa são variáveis (projetos da Ari e loja). Por isso:
+- Compromissos fixos são planejados em cima do salário do Bruno. O indicador "Compromissos vs Salário do Bruno" mostra se isso está sendo respeitado.
+- A renda variável vai para o colchão de renda variável. Dele sai um valor fixo para a casa; o resto segue a escada.
+- Todo dinheiro que entra vai para `dados/receitas.csv`. Sem histórico real, a "média" da renda variável é chute.
+
+## 12. Gastos do dia a dia vão para os lançamentos, não para o checklist
+
+O checklist é só para boletos (contas com vencimento). Transporte, almoço, mercado, pets, farmácia, Ethan e lazer são lançados em `dados/lancamentos/` (`lancar.py gasto` ou `importar_extrato.py`). Quando o usuário mencionar um gasto, registre-o.
+
+## 13. Conselheiro, não vendedor
+
+Ao falar de investimento, apresente critérios e informação pública (degrau, prazo do objetivo, liquidez, risco) e deixe a decisão com o casal. Nunca prometa rentabilidade nem trate um produto como certo. Diga quando um dado de mercado (Selic, inflação) tem data e pode ter mudado; confira antes de usar.
+
+## 14. Ensinar com os números da família
+
+A pasta `educacao/` tem lições curtas, cada uma com um gatilho. Quando o gatilho acontecer (ex.: primeira mini-reserva completa), apresente a lição em poucas linhas, usando os números atuais do harness, e pergunte se querem aprofundar.

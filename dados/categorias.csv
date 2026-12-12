@@ -1,0 +1,19 @@
+categoria,orcamento,essencial,entidade,obs
+Transporte Bruno,1127.00,s,casa,"Uber até Vinhedo seg e qua: seg 50 + 70, qua 70 + 70 = R$ 260/semana x 4,33"
+Transporte Ari,780.00,s,casa,"Uber até o The One ter, qui e sex: 6 viagens/semana de R$ 20 a 40 (média 30) x 4,33. Faixa R$ 520 a 1.040 [Confirmar]"
+Almoço Bruno,260.00,n,casa,R$ 30 por dia x 2 dias por semana
+Almoço Ari,300.00,n,casa,"[Confirmar] 3 dias/semana (~13 dias/mês); R$ 300 equivale a ~R$ 23 por dia"
+Mercado,,s,casa,[preencher] orçamento mensal
+Pets,,s,casa,"[preencher] ração, areia e veterinário (Max, Negão e Chloe)"
+Farmácia e saúde,,s,casa,[preencher]
+Ethan,,s,casa,"[preencher] escola, roupas e passeios (a van já está nas contas)"
+Lazer e delivery,,n,casa,[preencher]
+Casa e manutenção,,n,casa,
+Presentes e datas,,n,casa,
+Contas e parcelas,,n,casa,Pagamentos das contas do checklist que aparecerem no extrato. Não entra no orçamento do dia a dia
+Envios da loja,290.00,n,loja,"Uber Moto seg a sáb: ~R$ 7 a 20 nos dias úteis e R$ 15 a 19 no sábado (~R$ 67/semana x 4,33). Faixa R$ 217 a 516 [Confirmar]. Custo da loja, pago hoje pelo caixa da casa"
+Loja: insumos,,n,loja,"Filamento, embalagem e anúncios. Custo da loja"
+Trabalho da Ari,,n,ari,Custos dos projetos da Ari
+Transferências internas,,n,casa,"Transferência entre contas de vocês, aporte na reserva e saques da loja. Não é gasto"
+Receitas,,n,casa,Entradas vindas do extrato. A renda oficial é registrada em dados/receitas.csv (lancar.py receita)
+A classificar,,n,casa,Lançamentos importados sem regra. Classifique no fechamento

@@ -1,0 +1,38 @@
+{
+  "_leia_me": "Premissas de planejamento. A IA atualiza quando vocês informarem mudança de renda ou de regra. Valores em reais.",
+  "renda": {
+    "bruno": {
+      "nome": "Bruno",
+      "origem": "Salário + Ajuda de Custo",
+      "tipo": "fixa",
+      "conservador": 8500,
+      "base": 8500,
+      "otimista": 8500,
+      "obs": "R$ 8.000 de salário + R$ 500 de ajuda de custo. [Confirmar] se é CLT (13º e férias)"
+    },
+    "ari": {
+      "nome": "Ariadne",
+      "origem": "Projetos de móveis planejados",
+      "tipo": "variavel",
+      "conservador": 2000,
+      "base": 2500,
+      "otimista": 3000,
+      "obs": "Lucro médio informado de R$ 2.000 a R$ 3.000 por mês"
+    },
+    "loja": {
+      "nome": "Loja Shopee",
+      "origem": "Lucro da loja",
+      "tipo": "variavel",
+      "conservador": 1300,
+      "base": 2000,
+      "otimista": 2000,
+      "obs": "Lucro médio informado de R$ 2.000. [Confirmar] se já desconta os envios (~R$ 290/mês, contados como gasto mensal no harness), filamento e anúncios. Conservador = valor antigo do casa.md"
+    }
+  },
+  "das_regularizado": false,
+  "parcela_fantasma_desde": "2026-12",
+  "mini_reserva_meses": 1,
+  "meta_reserva_meses": 6,
+  "regra_alocacao": {"dividas": 0.5, "reserva": 0.3, "sonhos": 0.2},
+  "limite_compra_espera_48h": 300
+}

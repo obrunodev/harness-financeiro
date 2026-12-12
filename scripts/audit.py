@@ -9,6 +9,8 @@ garantindo conformidade estrita com o Single Source of Truth (SSOT) definido em 
 import sys
 import re
 from pathlib import Path
+
+import fincore as fc
 from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Tuple, Optional, Any
 
@@ -139,11 +141,9 @@ def audit_contas_mensais(report: AuditReport) -> Dict[str, Any]:
     in_checklist = False
 
     for line in lines:
-        if line.startswith("## 📈 Contas de"):
-            in_checklist = True
+        if line.startswith("## "):
+            in_checklist = line.startswith("## 📈 Contas de")
             continue
-        if line.startswith("## 📅 Projeção"):
-            in_checklist = False
 
         if in_checklist and (line.strip().startswith("- [ ]") or line.strip().startswith("- [x]")):
             is_checked = line.strip().startswith("- [x]")
@@ -236,7 +236,7 @@ def audit_casa(report: AuditReport) -> Dict[str, Any]:
                 val = parse_currency(cols[1])
                 if "Contas Mensais" in cat:
                     data["contas_mensais_declarado"] = val
-                elif "Saldo Disponível" in cat:
+                elif "Saldo após Contas Fixas" in cat or "Saldo Disponível" in cat:
                     data["saldo_disponivel_declarado"] = val
 
     if data["ganhos_declarado"] != data["ganhos_total"]:
@@ -496,7 +496,7 @@ def audit_readme(report: AuditReport) -> Dict[str, Any]:
                     data["ganhos"] = val
                 elif "Total Contas Mensais" in indicador:
                     data["contas_mensais"] = val
-                elif "Saldo Mensal Estimado" in indicador:
+                elif "Saldo após Contas Fixas" in indicador or "Saldo Mensal Estimado" in indicador:
                     data["saldo_mensal"] = val
                 elif "Contas em Atraso" in indicador:
                     data["contas_atraso"] = val
@@ -523,7 +523,7 @@ def audit_planejamento(report: AuditReport) -> Dict[str, Any]:
     if m_header:
         data["mes_ano"] = m_header.group(1)
 
-    m_atraso = re.search(r"1\.\s*\*\*Contas Atrasadas.*?\*\*:\s*`([^`]+)`", text)
+    m_atraso = re.search(r"1\.\s*\*\*Contas Atrasadas[^*`]*\*\*:?\s*`([^`]+)`", text)
     if m_atraso:
         data["contas_atrasadas"] = parse_currency(m_atraso.group(1))
 
@@ -591,11 +591,11 @@ def cross_audit_ssot(
     saldo_esperado = fonte_ganhos - fonte_cm
     if readme["saldo_mensal"] != saldo_esperado:
         report.error(
-            f"DIVERGÊNCIA em 'Saldo Mensal Estimado': calculado ({fmt_curr(saldo_esperado)}) "
+            f"DIVERGÊNCIA em 'Saldo após Contas Fixas': calculado ({fmt_curr(saldo_esperado)}) "
             f"!= README.md ({fmt_curr(readme['saldo_mensal'])})"
         )
     else:
-        report.ok(f"SSOT: Saldo Mensal Estimado bate em README.md ({fmt_curr(saldo_esperado)})")
+        report.ok(f"SSOT: Saldo após Contas Fixas bate em README.md ({fmt_curr(saldo_esperado)})")
 
     # 4. Contas em Atraso
     fonte_atraso = atrasadas["total_calculado"]
@@ -652,10 +652,16 @@ def check_pending_tags(report: AuditReport):
 
     for path in md_files:
         # Ignora arquivos puramente documentais de regras/índice
-        if path.name in ("README.md", "AGENTS.md"):
+        if path.name in ("README.md", "AGENTS.md", "projecao.md"):
             continue
         lines = path.read_text(encoding="utf-8").splitlines()
+        em_bloco = False
         for idx, line in enumerate(lines, 1):
+            if "<!-- painel:" in line:
+                em_bloco = ":inicio -->" in line
+                continue
+            if em_bloco:
+                continue  # blocos gerados repetem pendências das fontes
             if "[preencher]" in line:
                 total_preencher += 1
                 report.warn(f"{path.name}:{idx} possui campo ausente [preencher]: {line.strip()[:80]}")
@@ -669,11 +675,134 @@ def check_pending_tags(report: AuditReport):
         report.ok(f"Varredura concluída: {total_preencher} [preencher] e {total_confirmar} [Confirmar] encontrados.")
 
 
+
+
+# ==============================================================================
+# NOVAS CHECAGENS (dados estruturados, parcelas, loja, painel)
+# ==============================================================================
+
+def check_dados(report: AuditReport):
+    print(f"\n{CYAN}{BOLD}--- VALIDAÇÃO DOS DADOS (dados/) ---{RESET}")
+    obrig = ["contas.csv", "categorias.csv", "premissas.json", "receitas.csv", "saldos.csv",
+             "sazonais.csv", "dividas_plano.csv", "regras_categoria.csv", "projetos_ari.csv"]
+    for nome in obrig:
+        if not (fc.DADOS / nome).exists():
+            report.error(f"dados/{nome} não existe")
+    try:
+        fc.carregar_premissas()
+    except Exception as e:
+        report.error(f"dados/premissas.json inválido: {e}")
+        return
+    contas = fc.carregar_contas()
+    ids = set()
+    for c in contas:
+        if c.id in ids:
+            report.error(f"dados/contas.csv: id repetido '{c.id}'")
+        ids.add(c.id)
+        if c.tipo not in ("fixa", "variavel", "parcelada", "temporaria"):
+            report.error(f"dados/contas.csv: '{c.nome}' tem tipo inválido '{c.tipo}'")
+        if c.tipo == "parcelada" and not (c.inicio and c.parcelas):
+            report.error(f"dados/contas.csv: '{c.nome}' é parcelada mas falta início ou número de parcelas")
+        if c.tipo == "temporaria" and not c.fim:
+            report.error(f"dados/contas.csv: '{c.nome}' é temporária mas falta o mês de fim")
+        if c.entidade not in ("casa", "loja", "ari"):
+            report.error(f"dados/contas.csv: '{c.nome}' tem entidade inválida '{c.entidade}'")
+    categorias = {c.nome for c in fc.carregar_categorias()}
+    fontes = set(fc.carregar_premissas().get("renda", {}).keys()) | {"outros"}
+    for r in fc.carregar_receitas():
+        if r["fonte"] not in fontes:
+            report.error(f"dados/receitas.csv: fonte '{r['fonte']}' desconhecida (use {', '.join(sorted(fontes))})")
+    n_lanc = 0
+    for arq in sorted(fc.LANCAMENTOS_DIR.glob("*.csv")):
+        mes = fc.mes_de_str(arq.stem)
+        if not mes:
+            report.error(f"dados/lancamentos/{arq.name}: nome deve ser AAAA-MM.csv")
+            continue
+        for i, row in enumerate(fc.ler_csv(arq), 2):
+            n_lanc += 1
+            if fc.mes_de_str(row.get("data")) != mes:
+                report.error(f"dados/lancamentos/{arq.name}:{i} data '{row.get('data')}' fora do mês do arquivo")
+            if fc.parse_num(row.get("valor")) is None:
+                report.error(f"dados/lancamentos/{arq.name}:{i} valor inválido '{row.get('valor')}'")
+            cat = row.get("categoria", "")
+            if cat and cat not in categorias:
+                report.warn(f"dados/lancamentos/{arq.name}:{i} categoria '{cat}' não existe em dados/categorias.csv")
+            if cat == "A classificar":
+                report.warn(f"dados/lancamentos/{arq.name}:{i} lançamento 'A classificar': {row.get('descricao', '')[:50]}")
+    report.ok(f"dados/: {len(contas)} contas, {len(categorias)} categorias, {n_lanc} lançamentos validados")
+
+
+def check_checklist_vs_contas(report: AuditReport):
+    print(f"\n{CYAN}{BOLD}--- CHECKLIST x METADADOS (dados/contas.csv) ---{RESET}")
+    texto = (REPO_ROOT / "contas_mensais.md").read_text(encoding="utf-8")
+    mes = fc.mes_contas_mensais(texto)
+    contas = fc.carregar_contas()
+    presentes = set()
+    erros_antes = len(report.errors)
+    for item in fc.ler_checklist(texto):
+        if item.fim:
+            report.error(f"contas_mensais.md: '{item.nome}' está marcada [FIM] mas continua no checklist (e somando no total)")
+        conta = fc.achar_conta(contas, item.nome)
+        if not conta:
+            report.warn(f"contas_mensais.md: '{item.nome}' não tem cadastro em dados/contas.csv")
+            continue
+        presentes.add(conta.id)
+        if not conta.ativa_em(mes):
+            report.error(f"contas_mensais.md: '{item.nome}' terminou antes de {fc.mes_nome(mes)} e deveria ter saído do checklist")
+            continue
+        n = conta.parcela_em(mes)
+        if n and item.parcela != (n, conta.parcelas):
+            atual = f"({item.parcela[0]}/{item.parcela[1]})" if item.parcela else "sem parcela"
+            report.error(f"contas_mensais.md: '{conta.nome}' está {atual}, mas pelo início em dados/contas.csv "
+                         f"a parcela de {fc.mes_nome(mes)} é ({n}/{conta.parcelas})")
+        if not conta.variavel and item.valor is not None and item.valor != conta.valor:
+            report.warn(f"contas_mensais.md: valor de '{conta.nome}' ({fmt_curr(item.valor)}) difere de dados/contas.csv ({fmt_curr(conta.valor)})")
+    for c in contas:
+        if c.id not in presentes and c.ativa_em(mes):
+            report.error(f"dados/contas.csv: '{c.nome}' está ativa em {fc.mes_nome(mes)} mas não aparece no checklist")
+    if len(report.errors) == erros_antes:
+        report.ok(f"Checklist de {fc.mes_nome(mes)} bate com os metadados (parcelas e contas ativas)")
+
+
+def check_loja(report: AuditReport):
+    texto_cm = (REPO_ROOT / "contas_mensais.md").read_text(encoding="utf-8")
+    texto_sh = (REPO_ROOT / "shopee.md").read_text(encoding="utf-8")
+    descricoes = [fc.chave(cols[2]) for cols in fc.ler_tabela(texto_sh, "Tabela de Custos e Despesas da Loja") if len(cols) > 3]
+    faltando = []
+    for item in fc.ler_checklist(texto_cm):
+        if item.loja:
+            base = fc.chave(fc.nome_base(item.nome))
+            if not any(base in d for d in descricoes):
+                faltando.append(item.nome)
+    if faltando:
+        for nome in faltando:
+            report.error(f"Regra 7: '{nome}' tem 🛒 no checklist mas não está na tabela de custos do shopee.md")
+    else:
+        report.ok("Regra 7: todos os itens 🛒 do checklist estão na tabela de custos da loja")
+
+
+def check_painel(report: AuditReport):
+    import io
+    import contextlib
+    import painel
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        codigo = painel.gerar(check=True)
+    if codigo != 0:
+        report.error("Blocos gerados desatualizados (algum arquivo-fonte mudou). Rode: python scripts/painel.py")
+    else:
+        report.ok("Blocos gerados (README, casa, planejamento, projeção...) estão atualizados")
+    for linha in buf.getvalue().splitlines():
+        if "Marcador ausente" in linha:
+            report.error(re.sub(r"\x1b\[[0-9;]*m", "", linha).strip("⚠ ").strip())
+
+
 # ==============================================================================
 # MAIN
 # ==============================================================================
 
 def main():
+    fc.preparar_console()
     report = AuditReport()
 
     print(f"{BOLD}{CYAN}🔍 Executando auditoria financeira em {REPO_ROOT}...{RESET}\n")
@@ -687,6 +816,10 @@ def main():
     planejamento = audit_planejamento(report)
 
     cross_audit_ssot(report, mensais, casa, atrasadas, emprestimos, shopee, readme, planejamento)
+    check_dados(report)
+    check_checklist_vs_contas(report)
+    check_loja(report)
+    check_painel(report)
     check_pending_tags(report)
 
     success = report.print_summary()

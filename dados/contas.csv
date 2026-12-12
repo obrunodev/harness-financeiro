@@ -1,0 +1,22 @@
+id,nome,tipo,valor,dia,inicio,parcelas,fim,categoria,entidade,essencial,destinatario_final,obs
+academia_ari,Academia Ariadne,fixa,160.00,3,,,,Saúde e bem-estar,casa,n,,
+van_ethan,Van Escolar Ethan,fixa,250.00,5,,,,Ethan,casa,s,,
+aluguel,Aluguel,fixa,1840.00,10,,,,Moradia,casa,s,,
+internet,Internet,fixa,100.00,10,,,,Moradia,casa,s,,
+agua,Água DAE,variavel,150.00,10,,,,Moradia,casa,s,,Estimativa. Conferir o valor da fatura todo mês
+guardinha,Guardinha,fixa,40.00,16,,,,Moradia,casa,s,,
+das_mei,DAS (MEI),variavel,82.05,20,,,,Impostos MEI,casa,s,,Valor 2026: R$ 82.05 (comércio) a R$ 87.05 (comércio e serviços). [Confirmar] atividade do MEI
+energia,Energia CPFL,variavel,400.00,24,,,,Moradia,casa,s,,Estimativa. Inclui a energia das impressoras 3D da loja
+vivo_ari,Vivo Ariadne,fixa,71.00,,,,,Comunicação,casa,s,,[preencher] dia de vencimento
+google_ai,Google AI Pro,fixa,999.90,,,,,Assinaturas,casa,n,,"Plano atualizado de R$ 100 para R$ 999,90 em Dez/2026. [preencher] dia de vencimento"
+academia_bruno,Academia Bruno,fixa,160.00,,,,,Saúde e bem-estar,casa,n,,[preencher] dia de vencimento
+cartao_ari,Acordo Cartão Ariadne,parcelada,100.00,10,2026-08,10,,Acordos e dívidas,casa,s,,
+carlos3,Carlos Empréstimo 3,parcelada,765.00,15,2026-08,5,2026-11,Acordos e dívidas,casa,s,,"Quitado 100% (parcelas 4/5 e 5/5 de 15/12 encerradas; confirmado em 05/12/2026)"
+impressora,Impressora Eliana,parcelada,338.58,20,2026-01,12,,Equipamentos da loja,loja,n,Carol,Na última parcela (12/12) o pagamento vai para a Carol e não para a Eliana
+impressora2_eliana,Impressora 2 + Impressora Térmica Eliana,parcelada,600.00,20,2026-12,10,,Equipamentos da loja,loja,n,,"10 parcelas de R$ 600,00 (Dez/2026 a Set/2027). Equipamentos da loja Shopee"
+filamentos_carol,Filamentos Carol,temporaria,91.30,20,2026-08,,2026-12,Insumos da loja,loja,n,,Sem número de parcelas. Vai até Dez/2026
+lis_itau,Acordo Lis Itaú Ariadne,parcelada,56.63,22,2026-08,11,,Acordos e dívidas,casa,s,,Débito automático (Crediario Autom)
+notebook_ari,Notebook Ari,parcelada,556.86,25,2026-05,10,,Trabalho da Ari,ari,n,,
+acordo_shopee,Acordo Shopee,parcelada,300.00,26,2026-09,3,,Acordos e dívidas,loja,s,,
+carlos2,Carlos Empréstimo 2,parcelada,765.00,30,2026-02,10,,Acordos e dívidas,casa,s,,
+emprestimo_mae,Empréstimo Mãe,parcelada,140.00,,2026-09,6,,Dívidas familiares,casa,s,,Amortiza o saldo da Mãe em emprestimos.md. [preencher] dia de vencimento

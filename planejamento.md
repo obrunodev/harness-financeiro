@@ -8,58 +8,71 @@ Este arquivo serve como um guia estratégico e analítico para ajudar na organiz
 
 > [!NOTE]
 > **Virada de Mês (Dezembro/2026) — Marco de Virada de Chave! 🎉**
-> * **Todos os empréstimos do Carlos estão 100% QUITADOS (`[FIM]`):** Carlos 1, Carlos 2 (`9/10` e `10/10`) e Carlos 3 (`4/5` e `5/5`) totalmente encerrados!
-> * **Acordo Shopee (`3/3`) 100% QUITADO (`[FIM]`):** encerrado em novembro.
-> * **Alívio estrutural líquido:** mesmo com o upgrade do **Google AI Pro** (`R$ 100,00` → **`R$ 999,90`**, `+ R$ 899,90/mês`), o bloco mensal não-variável caiu **`R$ 930,10/mês`** (de `R$ 5.834,37` para **`R$ 4.904,27`**) graças aos `R$ 1.830,00/mês` liberados. Em dezembro, **Aluguel** e **Google AI** (`R$ 2.839,90`) já estão pagos!
-> * **Último marco do ano (`[FIM]` em 20/12):** **Impressora 3D (12/12 — pagar para Carol!)** (`R$ 338,58`) e **Filamentos Carol** (`R$ 91,30`) encerram agora em dezembro, liberando mais **`R$ 429,88/mês`** a partir de Janeiro/2027!
+> * **Todos os empréstimos do Carlos estão 100% QUITADOS:** Carlos 1, Carlos 2 (`9/10` e `10/10`) e Carlos 3 (`4/5` e `5/5` de 15/12) totalmente encerrados!
+> * **Acordo Shopee (`3/3`) 100% QUITADO:** encerrado em novembro.
+> * **Novo parcelamento da loja e impacto no salário do Bruno:** mesmo com o upgrade do **Google AI Pro** (`R$ 100,00` → **`R$ 999,90`**, `+ R$ 899,90/mês`) e a nova parcela de **Impressora 2 + Impressora Térmica Eliana `1/10`** (`R$ 600,00/mês` até Set/27), as contas mensais não-variáveis caíram para **`R$ 5.504,27`** (antes `R$ 5.834,37`) graças aos `R$ 1.830,00/mês` liberados. Somando variáveis (`R$ 632,05`) e o dia a dia orçado (`R$ 2.757,00`), os compromissos conhecidos de dezembro ficam em **`R$ 8.893,32`** (`R$ 393,32` acima do salário do Bruno, mas voltam a caber no salário já em Janeiro/2027). Em dezembro, **Aluguel**, **Google AI Pro**, **Van Escolar Ethan** e **Academia Ariadne** (`R$ 3.249,90`) já estão pagos!
+> * **Dia 20/12 — atenção dupla nos equipamentos da loja:** encerram **Impressora Eliana `12/12` (pagar para a Carol!)** (`R$ 338,58`) e **Filamentos Carol** (`R$ 91,30`), liberando **`R$ 429,88/mês`** em Jan/2027, e começa **Impressora 2 + Impressora Térmica Eliana `1/10`** (`R$ 600,00`, pagar para a Eliana).
 >
-> 💳 **Saldos Reais em Conta:** A atualizar com a posição atual de Dezembro/2026 (último registro em [casa.md](file:///home/bruno/dev/pessoal/financeiro/casa.md): `R$ 1.248,67`).
+> 💳 **Saldos Reais em Conta:** A atualizar com a posição atual de Dezembro/2026 (`python scripts/lancar.py saldo`; último registro em `dados/saldos.csv`: `R$ 1.248,67` em 10/11/2026).
 
+<!-- painel:obrigacoes:inicio -->
 ### Resumo das Obrigações em Dezembro/2026:
-1. **Contas Atrasadas (Backlog Real Acumulado)**: `R$ 1.876,63`
-   * DAS MEI atrasados (desde 08/2025): `R$ 1.100,00`
-   * DAS MEI Jul/Set/Out/Nov (`4 × R$ 80,00`): `R$ 320,00` *(Total MEI atrasado: `R$ 1.420,00`)*
-   * Acordo Lis Itaú Ariadne (`3/11` - 22/10): `R$ 56,63` *(confirmar se houve débito aut.)*
-   * Energia CPFL Novembro/2026 (`24/11`): `R$ 400,00` [Confirmar]
-2. **Contas Correntes de Dezembro (Total do Mês)**: `R$ 6.034,27` *(Já pagos: `R$ 2.839,90` \| A vencer: **`R$ 3.194,37`**)*
-   * Despesas Fixas e Parceladas não-variáveis: `R$ 4.904,27` *(Pagos: Aluguel `R$ 1.840,00` + Google AI `R$ 999,90`; Pendentes: `R$ 2.064,37`)*
-   * Variáveis projetadas (DAE Água R$ 150 [Confirmar], CPFL Dezembro R$ 400 [Confirmar], DAS Dezembro R$ 80, Trabalho Presencial R$ 500): `R$ 1.130,00`
-3. **Total do Ciclo (Dezembro + 100% dos Atrasos):** **`R$ 7.910,90`** *(Restando desembolsar **`R$ 5.071,00`**: `R$ 1.876,63` de atrasos + `R$ 3.194,37` a vencer em dezembro)*.
+1. **Contas Atrasadas (backlog):** `R$ 1.876,63`
+   * DAS (MEI) - Atrasados (desde 08/2025): `R$ 1.100,00` *(vencimento [Vários])*
+   * DAS (MEI) - Julho/2026: `R$ 80,00` *(vencimento 20/07/2026)*
+   * DAS (MEI) - Setembro/2026: `R$ 80,00` *(vencimento 20/09/2026)*
+   * DAS (MEI) - Outubro/2026: `R$ 80,00` *(vencimento 20/10/2026)*
+   * Acordo Lis Itaú Ariadne (3/11): `R$ 56,63` *(vencimento 22/10/2026)*
+   * DAS (MEI) - Novembro/2026: `R$ 80,00` *(vencimento 20/11/2026)*
+   * Energia CPFL (Novembro/2026): `R$ 400,00` [Confirmar] *(vencimento 24/11/2026)*
+2. **Contas Correntes do Mês:** `R$ 8.893,32`
+   * Despesas Fixas e Parceladas não-variáveis: `R$ 5.504,27`
+   * Contas variáveis estimadas (água, energia, DAS): `R$ 632,05`
+   * Orçamento do dia a dia definido (transporte, almoços e envios da loja): `R$ 2.757,00`
+3. **Total Necessário para Cobrir o Mês e Limpar Atrasos:** **`R$ 10.769,95`** (ainda sem Mercado, Pets, Farmácia e saúde, Ethan)
+<!-- painel:obrigacoes:fim -->
 
 ---
 
+<!-- painel:cenarios:inicio -->
 ## 📅 Projeção de Cenários de Recebimento
 
-### Cenário 1: Rendas Familiares de Dezembro (sem Shopee)
-* **Bruno:** Salário de `R$ 8.500,00` previsto para 10/12/2026.
-* **Ariadne:** Projetos de `R$ 2.415,00`.
-* **Total de Receitas Previstas:** **`R$ 10.915,00`** (sem contar vendas da Shopee).
-* **Saldo Projetado após cobrir 100% de Dezembro + zerar todo o backlog (`R$ 7.910,90`):** folga líquida estimada de **`R$ 3.004,10`** (ou **`R$ 4.424,10`** se os `R$ 1.420,00` de DAS MEI atrasados forem parcelados separadamente!).
+> [!NOTE]
+> Gerado por `scripts/painel.py`. A projeção mês a mês está em [projecao.md](projecao.md).
 
-### Cenário 2: Loja Shopee
-* Parcelas ativas vinculadas à loja caem para **`R$ 429,88`** (`Impressora 3D 12/12` `R$ 338,58` **para Carol** + `Filamentos Carol` `R$ 91,30` — ambas `[FIM]`). A partir de Janeiro/2027, a loja entra **100% livre de parcelas de equipamentos e acordos**, podendo direcionar o lucro direto para a reserva/objetivos.
+| Cenário | Renda do mês | Compromissos | Sobra antes do custo de vida | Depois de zerar os atrasados |
+| :--- | :---: | :---: | :---: | :---: |
+| Conservador | `R$ 11.800,00` | `R$ 8.893,32` | `R$ 2.906,68` | `R$ 1.030,05` |
+| Base | `R$ 13.000,00` | `R$ 8.893,32` | `R$ 4.106,68` | `R$ 2.230,05` |
+| Otimista | `R$ 13.500,00` | `R$ 8.893,32` | `R$ 4.606,68` | `R$ 2.730,05` |
+| Só o salário do Bruno | `R$ 8.500,00` | `R$ 8.893,32` | `- R$ 393,32` | `- R$ 2.269,95` |
+
+Parcelas da loja neste mês: R$ 1.029,88 (Impressora Eliana, Impressora 2 + Impressora Térmica Eliana, Filamentos Carol). Devem sair do caixa da loja.
+<!-- painel:cenarios:fim -->
 
 ---
 
 ## ⚡ Alertas Críticos & Foco Imediato (Dezembro/2026)
 
-Em vez de duplicar o checklist diário (que você acompanha diretamente em [contas_mensais.md](file:///home/bruno/dev/pessoal/financeiro/contas_mensais.md)), este painel monitora apenas os **riscos reais** e pontos de atenção:
+Em vez de duplicar o checklist diário (que você acompanha diretamente em [contas_mensais.md](contas_mensais.md)), este painel monitora apenas os **riscos reais** e pontos de atenção:
 
 | Alerta / Conta | Valor | Risco / Por que é crítico |
 | :--- | :---: | :--- |
 | ⚡ **CPFL (Energia) - Novembro/2026** | `R$ 400,00` [Confirmar] | **Risco de Corte / Atraso:** Fatura vencida em `24/11` pendente de quitação (além da de dezembro em `24/12`). Prioridade #1 imediata! |
-| 🚨 **Impressora 3D (12/12) `[FIM]`** | `R$ 338,58` | **TROCA DE DESTINATÁRIO (20/12):** Última parcela — o pagamento **DEVE ser feito para a CAROL** (e NÃO para a Eliana). |
-| 🧾 **DAS (MEI) Acumulado** | `R$ 1.420,00` | **Regularização CNPJ:** `R$ 1.100,00` (desde 08/25) + Jul/Set/Out/Nov (`R$ 320,00`). Avaliar quitação ou parcelamento no Simples Nacional. |
+| 🚨 **Impressora Eliana (12/12) `[FIM]`** | `R$ 338,58` | **TROCA DE DESTINATÁRIO (20/12):** Última parcela — o pagamento **DEVE ser feito para a CAROL** (e NÃO para a Eliana). |
+| 🧾 **DAS MEI (em aberto desde 08/2025)** | `R$ 1.420,00` [Confirmar] | **Perda de cobertura do INSS e risco ao CNPJ:** `R$ 1.100,00` (desde 08/25) + Jul/Set/Out/Nov (`R$ 320,00`). Parcelar no Portal do Simples Nacional. |
 
 ---
 
 ## 📈 Plano de Ação Estratégico
 
-1. **Prioridade Imediata (Energia CPFL + Entrada do Salário 10/12):**
+1. **Prioridade Imediata (Energia CPFL + Bloco Essencial de Dezembro):**
    * Quitar **Energia CPFL (Novembro)** assim que confirmar o valor exato para eliminar qualquer risco de corte.
-   * Cobrir o bloco essencial restante de dezembro (Aluguel já pago!): **Van Escolar Ethan** (`R$ 250,00`), **Academia Ariadne** (`R$ 160,00`), **Água DAE Dezembro** (`R$ 150,00` [Confirmar]), **Internet** (`R$ 100,00`) e **Acordo Cartão Ariadne `5/10`** (`R$ 100,00`).
-2. **Dia 20/12 — Quitação Definitiva da Loja Shopee (`[FIM]`):**
-   * Pagar **Impressora 3D `12/12` para a CAROL** (`R$ 338,58`) e **Filamentos Carol** (`R$ 91,30`). A partir de Janeiro/2027, só restarão **Notebook Ari** (`R$ 556,86`, até Fev/27), **Empréstimo Mãe** (`R$ 140,00`, até Fev/27), **Acordo Cartão** (`R$ 100,00`) e **Lis Itaú** (`R$ 56,63`)!
-3. **Uso Inteligente da Sobra de Dezembro (`R$ 3.004,10` a `R$ 4.424,10`):**
-   * Checar **Lis Itaú `3/11`** (`R$ 56,63`) e regularizar/parcelar os `R$ 1.420,00` de DAS MEI.
-   * Com o mês finalmente no azul de verdade, iniciar a regra de alocação em [sonhos_e_objetivos.md](file:///home/bruno/dev/pessoal/financeiro/sonhos_e_objetivos.md): **50% amortização de dívidas familiares (Mãe/Vando), 30% Reserva de Emergência e 20% Caixinha dos Sonhos**.
+   * Cobrir o bloco essencial restante de dezembro (**Aluguel**, **Google AI Pro**, **Van Escolar Ethan** e **Academia Ariadne** já pagos!): **Água DAE Dezembro** (`R$ 150,00` [Confirmar]), **Internet** (`R$ 100,00`) e **Acordo Cartão Ariadne `5/10`** (`R$ 100,00`).
+2. **Dia 20/12 — Equipamentos da Loja Shopee (`R$ 1.029,88` no dia 20):**
+   * Pagar **Impressora Eliana `12/12` para a CAROL** (`R$ 338,58`), **Filamentos Carol** (`R$ 91,30`) — ambos encerrando agora — e a 1ª parcela de **Impressora 2 + Impressora Térmica Eliana `1/10`** (`R$ 600,00`, até Set/27). A partir de Janeiro/2027, as parcelas da loja caem para `R$ 600,00/mês` (devem sair prioritariamente do caixa da loja) e os compromissos conhecidos voltam a caber no salário do Bruno.
+3. **Regularização do MEI e Degrau 0 → Degrau 1 (`sonhos_e_objetivos.md`):**
+   * Conferir o débito automático do **Acordo Lis Itaú `3/11`** (`R$ 56,63`) e pedir o parcelamento dos `R$ 1.420,00` de DAS MEI no Portal do Simples Nacional (conferindo a entrega da DASN-SIMEI). Depois, marcar `"das_regularizado": true` em `dados/premissas.json`.
+   * Zerando os atrasados e regularizando o DAS, a família sai do **Degrau 0** para o **Degrau 1 (Mini-reserva)** e pode ativar a **parcela fantasma** (`R$ 1.830,00/mês` já liberados em dezembro) para montar a reserva sem sufoco.
+4. **Atualizar saldos, receitas e custo de vida real:**
+   * Registrar saldos atuais (`python scripts/lancar.py saldo`), receitas recebidas em dezembro (`python scripts/lancar.py receita`) e gastos do dia a dia (`python scripts/lancar.py gasto` ou `importar_extrato.py`) para definir orçamento real de Mercado, Pets, Farmácia e Ethan.

@@ -1,0 +1,8 @@
+# Mantém todos os arquivos de texto com fim de linha LF no repositório e no disco,
+# para o Git não acusar todos os arquivos como modificados só por causa de CRLF no Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+*.ofx text eol=lf

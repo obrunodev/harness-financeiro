@@ -10,7 +10,7 @@ Este arquivo centraliza o acompanhamento financeiro exclusivo da Loja Shopee, se
 | :--- | :---: | :--- |
 | **(+) Saques Depositados (Shopee)** | `R$ 0,00` | Total acumulado de saques reais depositados |
 | **(-) Custos Operacionais Aportados** | `R$ 0,00` | Filamentos Carol `[FIM]` pendente no mês |
-| **(-) Parcelas de Equipamentos (3D)** | `R$ 0,00` | Impressora 3D (12/12 `[FIM]` — **pagar para Carol!**) pendente no mês |
+| **(-) Parcelas de Equipamentos (3D)** | `R$ 0,00` | Impressora Eliana (12/12 `[FIM]` — **pagar para Carol!**) e Impressora 2 + Térmica Eliana (1/10) pendentes no mês |
 | **(-) Acordos / Dívidas da Loja** | `R$ 0,00` | Acordo Shopee (3/3) 100% quitado em Novembro/2026 `[FIM]` |
 | **(=) Resultado Real Atual da Loja** | **`R$ 0,00`** | Sem saques ou custos pagos registrados até o momento |
 
@@ -20,9 +20,10 @@ Este arquivo centraliza o acompanhamento financeiro exclusivo da Loja Shopee, se
 
 | Data | Categoria | Descrição do Item | Valor | Pagador / Origem |
 | :---: | :--- | :--- | :---: | :--- |
-| 20/12/2026 | 🖨️ Equipamentos | Impressora 3D — **PAGAR PARA CAROL** (Parcela 12/12) [FIM] | `R$ 338,58` | [Pendente] |
+| 20/12/2026 | 🖨️ Equipamentos | Impressora Eliana (Parcela 12/12) [FIM] — **PAGAR PARA CAROL** | `R$ 338,58` | [Pendente] |
+| 20/12/2026 | 🖨️ Equipamentos | Impressora 2 + Impressora Térmica Eliana (Parcela 1/10) | `R$ 600,00` | [Pendente] |
 | 20/12/2026 | 🧵 Insumos (Filamento) | Filamentos Carol (Parcela Dezembro) [FIM] | `R$ 91,30` | [Pendente] |
-| **TOTAL CUSTOS PREVISTOS** | - | - | **`R$ 429,88`** | - |
+| **TOTAL CUSTOS PREVISTOS** | - | - | **`R$ 1.029,88`** | - |
 
 ---
 
@@ -155,6 +156,9 @@ Este arquivo centraliza o acompanhamento financeiro exclusivo da Loja Shopee, se
 
 ## ⚙️ Regras de Operação (Instruções para a IA)
 
-1. **Lançamento Dinâmico de Saques:** Nunca estimar valores de saques futuros. Os saques da Shopee serão informados pelo usuário à medida que forem depositados em conta.
-2. **Identificação de Custos:** Todo gasto com filamentos, resinas, anúncios Shopee ADS, Uber para correios/postagem, embalagens ou parcelas de impressoras 3D deve ser registrado como custo da loja.
-3. **Cálculo do Lucro Real:** O Lucro Líquido Real da Loja deve sempre ser calculado como: `Saques Reais Depositados - Custos Operacionais Directos - Equipamentos`.
+1. **Lançamento de saques:** nunca estimar saques futuros. Quando um saque cair na conta, registre aqui na tabela de saques **e** em `dados/receitas.csv` (`python scripts/lancar.py receita loja <valor> --conta "Conta Ariadne"`). É isso que cria a média real de lucro da loja; hoje há só um saque registrado (Jul/26).
+2. **Identificação de custos:** todo gasto com filamentos, resinas, anúncios Shopee ADS, **Uber Envios para os pontos de coleta**, embalagens ou parcelas de impressoras 3D é custo da loja. No dia a dia, lance com `--loja` (`python scripts/lancar.py gasto <valor> "<descrição>" --categoria "Envios da loja" --loja` ou `--categoria "Loja: insumos"`) para ele sair do orçamento da casa e entrar no resultado da loja.
+3. **Cálculo do Lucro Real:** `Saques Reais Depositados - Custos Operacionais Diretos - Equipamentos - Acordos`.
+4. **Fechamento mensal da loja:** no fechamento, confira os saques com o relatório de renda do Seller Center e rode `python scripts/fechamento.py`, que mostra o resultado da loja a partir dos lançamentos marcados como loja. Lembre que parte da conta de energia (impressoras 3D) também é custo da loja.
+5. **Pró-labore:** o dinheiro da loja não é salário. Ele primeiro cobre as parcelas e insumos da loja do mês seguinte (capital de giro). O que passar disso vira um pró-labore fixo para a casa, e o resto segue a estratégia de `sonhos_e_objetivos.md`.
+6. **Virada de mês:** o `scripts/virar_mes.py` arquiva o mês atual no histórico abaixo e abre as tabelas do novo mês com as parcelas da loja já listadas como pendentes.
